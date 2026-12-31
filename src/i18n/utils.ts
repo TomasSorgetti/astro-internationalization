@@ -15,6 +15,13 @@ export function getLangFromUrl(url: URL) {
   return defaultLang;
 }
 
+export function getPathWithoutLang(url: URL) {
+  const [, first, ...rest] = url.pathname.split("/");
+  if (locales.includes(first as (typeof locales)[number]))
+    return `/${rest.join("/")}`;
+  return url.pathname;
+}
+
 export function useTranslations(lang: keyof typeof ui) {
   return function t(key: UIKeys) {
     const keys = key.split(".");

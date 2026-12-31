@@ -1,4 +1,8 @@
 {
+  "site": {
+    "name": "Astro Lang",
+    "description": "Internacionalización de sitios web con Astro."
+  },
   "nav": {
     "home": "Inicio",
     "about": "Acerca de",
@@ -10,7 +14,8 @@
     "rights": "Todos los derechos reservados."
   },
   "hero": {
-    "title": "Internacionalización de sitios web con Astro"
+    "title": "Internacionalización de sitios web con Astro",
+    "subtitle": "Internacionalización de sitios web con Astro."
   },
   "language": {
     "picker": "Cambiar idioma"

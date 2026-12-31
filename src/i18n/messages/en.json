@@ -1,4 +1,8 @@
 {
+  "site": {
+    "name": "Astro Lang",
+    "description": "Internationalization of websites with Astro."
+  },
   "nav": {
     "home": "Home",
     "about": "About",
@@ -10,7 +14,8 @@
     "rights": "All rights reserved."
   },
   "hero": {
-    "title": "Internationalization of websites with Astro"
+    "title": "Internationalization of websites with Astro",
+    "subtitle": "Internationalization of websites with Astro."
   },
   "language": {
     "picker": "Switch language"

@@ -9,9 +9,15 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
-const { title, description, image = "/placeholder-og.jpg" } = Astro.props;
+const {
+  title,
+  description,
+  image = "/placeholder-og.jpg",
+  noindex = false,
+} = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -45,6 +51,7 @@ const alternates = Object.keys(languages).map((code) => ({
 
     <!-- SEO -->
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="description" content={description ?? t("hero.subtitle")} />
     <link rel="canonical" href={canonicalURL} />
 

@@ -1,25 +1,46 @@
 ---
+import { defaultLang, locales } from "../i18n/ui";
 
+const siteUrl = Astro.site ?? "https://example.com";
+const defaultUrl = new URL(`/${defaultLang}/`, siteUrl).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={defaultLang}>
   <head>
     <meta charset="utf-8" />
     <title>Redirecting...</title>
-    <script is:inline>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={defaultUrl} />
+    {
+      locales.map((code) => (
+        <link
+          rel="alternate"
+          hreflang={code}
+          href={new URL(`/${code}/`, siteUrl).href}
+        />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={defaultUrl} />
+    <!-- Only without JS: an immediate refresh would override the script's redirect -->
+    <noscript>
+      <meta http-equiv="refresh" content={`0; url=/${defaultLang}/`} />
+    </noscript>
+    <script is:inline define:vars={{ locales, defaultLang }}>
       (function () {
-        const savedLang = localStorage.getItem("preferred-lang");
+        let savedLang = null;
+        try {
+          savedLang = localStorage.getItem("preferred-lang");
+        } catch {
+          // Storage can be blocked; the browser language still applies
+        }
         const browserLang = navigator.language.split("-")[0];
-        const supportedLangs = ["en", "es"];
-        const defaultLang = "en";
 
-        const targetLang =
-          savedLang && supportedLangs.includes(savedLang)
-            ? savedLang
-            : supportedLangs.includes(browserLang)
-              ? browserLang
-              : defaultLang;
+        const targetLang = locales.includes(savedLang)
+          ? savedLang
+          : locales.includes(browserLang)
+            ? browserLang
+            : defaultLang;
 
         window.location.replace("/" + targetLang + "/");
       })();

@@ -1,0 +1,73 @@
+---
+import { defaultLang, languages, locales } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+import "../styles/global.css";
+
+const messages = Object.fromEntries(
+  locales.map((code) => {
+    const t = useTranslations(code);
+    return [code, { title: t("notFound.title"), text: t("notFound.message") }];
+  }),
+);
+---
+
+<!doctype html>
+<html lang={defaultLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="robots" content="noindex, follow" />
+    <title>{`AstroLang | ${messages[defaultLang].title}`}</title>
+  </head>
+  <body
+    class="min-h-screen bg-gray-50 font-sans text-gray-900 antialiased text-center"
+  >
+    <main class="px-6 py-24">
+      <h1 id="not-found-title" class="text-3xl md:text-5xl font-bold">
+        {messages[defaultLang].title}
+      </h1>
+      <p id="not-found-text" class="mt-4">{messages[defaultLang].text}</p>
+      <ul class="mt-8 flex justify-center gap-6">
+        {
+          locales.map((code) => (
+            <li>
+              <a
+                href={`/${code}/`}
+                hreflang={code}
+                lang={code}
+                class="font-medium text-indigo-600 underline"
+              >
+                {languages[code]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+
+    <script is:inline define:vars={{ locales, defaultLang, messages }}>
+      (function () {
+        let savedLang = null;
+        try {
+          savedLang = localStorage.getItem("preferred-lang");
+        } catch {
+          // Storage can be blocked; the browser language still applies
+        }
+        const browserLang = navigator.language.split("-")[0];
+
+        const targetLang = locales.includes(savedLang)
+          ? savedLang
+          : locales.includes(browserLang)
+            ? browserLang
+            : defaultLang;
+
+        const { title, text } = messages[targetLang];
+        document.documentElement.lang = targetLang;
+        document.title = "AstroLang | " + title;
+        document.getElementById("not-found-title").textContent = title;
+        document.getElementById("not-found-text").textContent = text;
+      })();
+    </script>
+  </body>
+</html>

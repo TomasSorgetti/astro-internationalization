@@ -20,4 +20,9 @@ export interface Messages {
   language: {
     picker: string;
   };
+  notFound: {
+    title: string;
+    message: string;
+    backHome: string;
+  };
 }

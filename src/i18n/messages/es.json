@@ -19,5 +19,10 @@
   },
   "language": {
     "picker": "Cambiar idioma"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "message": "La página que buscás no existe o fue movida.",
+    "backHome": "Volver al inicio"
   }
 }

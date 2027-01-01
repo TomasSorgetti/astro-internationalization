@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+import { cspHashes } from "./src/csp.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,9 +20,12 @@ export default defineConfig({
         return pathname !== "/" && !/\/404\/?$/.test(pathname);
       },
     }),
+    cspHashes,
   ],
   vite: {
     plugins: [tailwindcss()],
+    // Keeps processed scripts and styles in files, which the CSP allows
+    build: { assetsInlineLimit: 0 },
   },
   i18n: {
     defaultLocale: "en",

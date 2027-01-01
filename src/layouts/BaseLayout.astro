@@ -39,12 +39,6 @@ const alternates = site
 <!doctype html>
 <html lang={lang}>
   <head>
-    <script is:inline define:vars={{ lang }}>
-      if (lang && ["es", "en"].includes(lang)) {
-        localStorage.setItem("preferred-lang", lang);
-      }
-    </script>
-
     <meta charset="UTF-8" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -122,5 +116,12 @@ const alternates = site
     </main>
 
     <Footer />
+
+    <script>
+      const { lang } = document.documentElement;
+      if (["es", "en"].includes(lang)) {
+        localStorage.setItem("preferred-lang", lang);
+      }
+    </script>
   </body>
 </html>

@@ -33,7 +33,7 @@
   },
   "notFound": {
     "title": "Página no encontrada",
-    "message": "La página que buscás no existe o fue movida.",
-    "backHome": "Volver al inicio"
+    "message": "La página que buscás no existe o cambió de lugar.",
+    "home": "Volver al inicio"
   }
 }

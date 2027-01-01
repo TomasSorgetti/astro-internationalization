@@ -43,7 +43,7 @@ All commands are run from the root of the project, from a terminal:
 
 `public/_headers` defines the headers. Netlify and Cloudflare Pages read it; **other hosts ignore it**, so you have to configure them yourself.
 
-`npm run build` adds the hashes of the inline scripts to the `Content-Security-Policy` in `dist/_headers`. On other hosts, copy that built value, not the one in `public/`, and copy it again whenever an inline script or its data (such as the 404 messages) changes.
+`npm run build` adds the hashes of the inline scripts to the `Content-Security-Policy` in `dist/_headers`. On other hosts, copy that built value, not the one in `public/`, and copy it again whenever an inline script or its data changes.
 
 ### Vercel
 

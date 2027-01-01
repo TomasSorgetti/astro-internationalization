@@ -1,4 +1,28 @@
-import { ui, defaultLang, locales } from "./ui";
+import { ui, defaultLang, languages, locales } from "./ui";
+
+export type Lang = keyof typeof ui;
+
+function isLang(code: string | null): code is Lang {
+  return code !== null && Object.keys(languages).includes(code);
+}
+
+export function getPreferredLang(
+  savedLang: string | null,
+  browserLang: string,
+): Lang {
+  if (isLang(savedLang)) return savedLang;
+  const code = browserLang.split("-")[0];
+  return isLang(code) ? code : defaultLang;
+}
+
+export function getNotFoundLang(
+  pathname: string,
+  savedLang: string | null,
+  browserLang: string,
+): Lang {
+  const [, first] = pathname.split("/");
+  return isLang(first) ? first : getPreferredLang(savedLang, browserLang);
+}
 
 type FlatKeys<T, P extends string = ""> = {
   [K in keyof T & string]: T[K] extends string

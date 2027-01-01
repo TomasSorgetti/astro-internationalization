@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   getLangFromUrl,
+  getNotFoundLang,
   getPathWithoutLang,
+  getPreferredLang,
   useTranslatedPath,
   useTranslations,
   type UIKeys,
@@ -32,6 +34,34 @@ describe("getPathWithoutLang", () => {
 
   it("keeps a path without a language", () => {
     expect(getPathWithoutLang(url("/about"))).toBe("/about");
+  });
+});
+
+describe("getPreferredLang", () => {
+  it("prefers the saved language", () => {
+    expect(getPreferredLang("es", "en-US")).toBe("es");
+  });
+
+  it("uses the browser language without a supported saved one", () => {
+    expect(getPreferredLang(null, "es-AR")).toBe("es");
+    expect(getPreferredLang("fr", "es")).toBe("es");
+  });
+
+  it("falls back to en", () => {
+    expect(getPreferredLang(null, "fr-FR")).toBe("en");
+    expect(getPreferredLang("toString", "")).toBe("en");
+  });
+});
+
+describe("getNotFoundLang", () => {
+  it("prefers the language in the path", () => {
+    expect(getNotFoundLang("/es/x", "en", "en-US")).toBe("es");
+    expect(getNotFoundLang("/en/x", "es", "es-AR")).toBe("en");
+  });
+
+  it("uses the preferred language without one in the path", () => {
+    expect(getNotFoundLang("/x", "es", "en-US")).toBe("es");
+    expect(getNotFoundLang("/toString", null, "es-AR")).toBe("es");
   });
 });
 

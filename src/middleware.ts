@@ -4,9 +4,10 @@ import { addScriptHashes, inlineScriptHashes } from "./csp.mjs";
 
 // The site is static: this only runs during `astro dev` and `astro build`, and
 // nothing set here reaches dist/. In production the host sends the headers.
+// Cache-Control depends on the path, which only the host matches
 const headers = [
   ...headersFile.matchAll(/^[ \t]+([\w-]+):[ \t]*(.+?)\s*$/gm),
-];
+].filter(([, name]) => name !== "Cache-Control");
 
 export const onRequest = defineMiddleware(async (_context, next) => {
   const response = await next();

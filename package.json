@@ -6,6 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "preview:build": "astro build && astro preview",
+    "check": "astro check",
     "astro": "astro"
   },
   "dependencies": {

@@ -9,6 +9,17 @@ export default defineConfig({
   // Without SITE_URL, absolute URLs and the sitemap are omitted. .env files are not read here.
   site: process.env.SITE_URL || undefined,
   trailingSlash: "always",
+  compressHTML: true,
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: "hover",
+  },
+  build: {
+    // "auto" follows vite's assetsInlineLimit
+    inlineStylesheets: "auto",
+    // Astro hashes the file names in this folder; public/_headers caches it as immutable
+    assets: "_astro",
+  },
   integrations: [
     sitemap({
       i18n: {

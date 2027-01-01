@@ -8,7 +8,8 @@ import { cspHashes } from "./src/csp.mjs";
 export default defineConfig({
   // Without SITE_URL, absolute URLs and the sitemap are omitted. .env files are not read here.
   site: process.env.SITE_URL || undefined,
-  trailingSlash: "always",
+  // With "always", dev and preview answer URLs without a final slash with Astro's own 404, not src/pages/404.astro
+  trailingSlash: "ignore",
   compressHTML: true,
   prefetch: {
     prefetchAll: true,
@@ -28,7 +29,8 @@ export default defineConfig({
       },
       filter: (page) => {
         const { pathname } = new URL(page);
-        return pathname !== "/" && !/\/404\/?$/.test(pathname);
+        // Must match notFoundSlugs in src/i18n/ui.ts
+        return pathname !== "/" && !/\/(no-encontrado|not-found)\/?$/.test(pathname);
       },
     }),
     cspHashes,

@@ -1,6 +1,5 @@
 ---
-import { defaultLang, locales } from "../i18n/ui";
-import { useTranslations } from "../i18n/utils";
+import { defaultLang } from "../i18n/ui";
 import "../styles/global.css";
 ---
 
@@ -12,42 +11,8 @@ import "../styles/global.css";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="robots" content="noindex, follow" />
     <title>404 | AstroLang</title>
-  </head>
-  <body
-    class="min-h-screen bg-gray-50 font-sans text-gray-900 antialiased text-center"
-  >
-    <main class="px-6 py-24">
-      {
-        locales.map((lang) => {
-          const t = useTranslations(lang);
-          return (
-            <section data-lang={lang} lang={lang} hidden>
-              <h1 class="text-3xl md:text-5xl font-bold">
-                {t("notFound.title")}
-              </h1>
-              <p class="mt-4">{t("notFound.message")}</p>
-              <a
-                href={`/${lang}/`}
-                class="mt-8 inline-block font-medium text-indigo-600 underline"
-              >
-                {t("notFound.home")}
-              </a>
-            </section>
-          );
-        })
-      }
-      <noscript>
-        <p>
-          Page not found.
-          <a href="/en/" class="font-medium text-indigo-600 underline">
-            Back to home
-          </a>
-        </p>
-      </noscript>
-    </main>
-
     <script>
-      import { getNotFoundLang, getNotFoundRedirect } from "../i18n/utils";
+      import { getNotFoundLang, getNotFoundPath } from "../i18n/utils";
 
       let savedLang: string | null = null;
       try {
@@ -61,18 +26,21 @@ import "../styles/global.css";
         savedLang,
         navigator.language,
       );
-      const destination = getNotFoundRedirect(
-        new URL(window.location.href),
-        lang,
-      );
-      if (destination) {
-        window.location.replace(destination);
-      } else {
-        document.documentElement.lang = lang;
-        document
-          .querySelector(`section[data-lang="${lang}"]`)
-          ?.removeAttribute("hidden");
-      }
+      window.location.replace(getNotFoundPath(lang));
     </script>
+  </head>
+  <body
+    class="min-h-screen bg-gray-50 font-sans text-gray-900 antialiased text-center"
+  >
+    <main class="px-6 py-24">
+      <noscript>
+        <p>
+          Page not found.
+          <a href="/en/" class="font-medium text-indigo-600 underline">
+            Back to home
+          </a>
+        </p>
+      </noscript>
+    </main>
   </body>
 </html>

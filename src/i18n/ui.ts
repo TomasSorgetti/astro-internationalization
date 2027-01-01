@@ -12,6 +12,11 @@ export const ogLocales: Record<keyof typeof languages, string> = {
   en: "en_US",
 };
 
+export const notFoundSlugs: Record<keyof typeof languages, string> = {
+  es: "no-encontrado",
+  en: "not-found",
+};
+
 export const defaultLang = "en";
 
 export const locales = Object.keys(languages) as (keyof typeof languages)[];

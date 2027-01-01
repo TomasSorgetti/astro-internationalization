@@ -1,6 +1,10 @@
 ---
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
-import { languages, ogLocales } from "../i18n/ui";
+import {
+  getLangFromUrl,
+  getPathInLang,
+  useTranslations,
+} from "../i18n/utils";
+import { locales, ogLocales } from "../i18n/ui";
 import Footer from "./Footer.astro";
 import Navbar from "./Navbar.astro";
 import SeoSchema from "../components/SeoSchema.astro";
@@ -22,16 +26,15 @@ const t = useTranslations(lang);
 const metaDescription = description ?? t("hero.subtitle");
 
 const pathname = Astro.url.pathname;
-const pathWithoutLang = pathname.replace(new RegExp(`^/${lang}`), "");
 
 const { site } = Astro;
 const canonicalURL = site && new URL(pathname, site);
 const imageURL = site && image ? new URL(image, site) : undefined;
 
 const alternates = site
-  ? Object.keys(languages).map((code) => ({
+  ? locales.map((code) => ({
       lang: code,
-      href: new URL(`/${code}${pathWithoutLang}`, site).href,
+      href: new URL(getPathInLang(Astro.url, code), site).href,
     }))
   : [];
 ---

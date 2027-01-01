@@ -1,17 +1,14 @@
 ---
-import { languages } from "../i18n/ui";
+import { languages, locales } from "../i18n/ui";
 import {
   getLangFromUrl,
-  getPathWithoutLang,
-  useTranslatedPath,
+  getPathInLang,
   useTranslations,
 } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const currentLanguageLabel = languages[lang as keyof typeof languages];
 const t = useTranslations(lang);
-const translatePath = useTranslatedPath(lang);
-const currentPath = getPathWithoutLang(Astro.url);
 ---
 
 <div class="relative inline-block text-left" id="language-picker">
@@ -51,9 +48,9 @@ const currentPath = getPathWithoutLang(Astro.url);
   >
     <div class="py-1.5 px-1.5" role="none">
       {
-        Object.entries(languages).map(([code, label]) => (
+        locales.map((code) => (
           <a
-            href={translatePath(currentPath, code)}
+            href={getPathInLang(Astro.url, code)}
             hreflang={code}
             lang={code}
             aria-current={lang === code ? "true" : undefined}
@@ -64,7 +61,7 @@ const currentPath = getPathWithoutLang(Astro.url);
             }`}
             role="menuitem"
           >
-            <span>{label}</span>
+            <span>{languages[code]}</span>
             {lang === code && (
               <svg
                 xmlns="http://www.w3.org/2000/svg"

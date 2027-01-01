@@ -72,3 +72,10 @@ export function useTranslatedPath(lang: keyof typeof ui) {
     return `/${l}${path.startsWith("/") ? path : "/" + path}`;
   };
 }
+
+export function getPathInLang(url: URL, lang: Lang) {
+  const [, , slug] = url.pathname.split("/");
+  // The not-found page has a different name in each language
+  if (slug === notFoundSlugs[getLangFromUrl(url)]) return getNotFoundPath(lang);
+  return useTranslatedPath(lang)(getPathWithoutLang(url));
+}

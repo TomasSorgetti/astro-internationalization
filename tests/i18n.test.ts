@@ -3,6 +3,7 @@ import {
   getLangFromUrl,
   getNotFoundLang,
   getNotFoundPath,
+  getPathInLang,
   getPathWithoutLang,
   getPreferredLang,
   useTranslatedPath,
@@ -100,5 +101,24 @@ describe("useTranslatedPath", () => {
 
   it("accepts another language", () => {
     expect(translatePath("/about", "en")).toBe("/en/about");
+  });
+});
+
+describe("getPathInLang", () => {
+  it("uses the not-found page name of the target language", () => {
+    expect(getPathInLang(url("/es/no-encontrado/"), "en")).toBe(
+      "/en/not-found/",
+    );
+    expect(getPathInLang(url("/en/not-found/"), "es")).toBe(
+      "/es/no-encontrado/",
+    );
+    expect(getPathInLang(url("/es/no-encontrado/"), "es")).toBe(
+      "/es/no-encontrado/",
+    );
+  });
+
+  it("only swaps the language in other paths", () => {
+    expect(getPathInLang(url("/es/about/"), "en")).toBe("/en/about/");
+    expect(getPathInLang(url("/es/"), "en")).toBe("/en/");
   });
 });

@@ -47,4 +47,18 @@ describe("localized not-found page", () => {
     );
     expect(html).toMatch(/<meta name="robots" content="noindex[^"]*"/);
   });
+
+  it.each([
+    ["/es/no-encontrado/", "/en/not-found/"],
+    ["/en/not-found/", "/es/no-encontrado/"],
+  ])("links %s to %s", async (path, other) => {
+    const container = await AstroContainer.create();
+    const [, lang, notFound] = path.split("/");
+    const html = await container.renderToString(LocalizedNotFound, {
+      request: new Request(`http://localhost${path}`),
+      params: { lang, notFound },
+    });
+
+    expect(html).toContain(`href="${other}"`);
+  });
 });

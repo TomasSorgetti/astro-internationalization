@@ -31,24 +31,18 @@ const defaultUrl = site && new URL(`/${defaultLang}/`, site).href;
     <noscript>
       <meta http-equiv="refresh" content={`0; url=/${defaultLang}/`} />
     </noscript>
-    <script is:inline define:vars={{ locales, defaultLang }}>
-      (function () {
-        let savedLang = null;
-        try {
-          savedLang = localStorage.getItem("preferred-lang");
-        } catch {
-          // Storage can be blocked; the browser language still applies
-        }
-        const browserLang = navigator.language.split("-")[0];
+    <script>
+      import { getPreferredLang } from "../i18n/utils";
 
-        const targetLang = locales.includes(savedLang)
-          ? savedLang
-          : locales.includes(browserLang)
-            ? browserLang
-            : defaultLang;
+      let savedLang: string | null = null;
+      try {
+        savedLang = localStorage.getItem("preferred-lang");
+      } catch {
+        // Storage can be blocked; the browser language still applies
+      }
 
-        window.location.replace("/" + targetLang + "/");
-      })();
+      const lang = getPreferredLang(savedLang, navigator.language);
+      window.location.replace(`/${lang}/`);
     </script>
   </head>
   <body>

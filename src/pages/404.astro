@@ -1,14 +1,7 @@
 ---
-import { defaultLang, languages, locales } from "../i18n/ui";
+import { defaultLang, locales } from "../i18n/ui";
 import { useTranslations } from "../i18n/utils";
 import "../styles/global.css";
-
-const messages = Object.fromEntries(
-  locales.map((code) => {
-    const t = useTranslations(code);
-    return [code, { title: t("notFound.title"), text: t("notFound.message") }];
-  }),
-);
 ---
 
 <!doctype html>
@@ -18,56 +11,68 @@ const messages = Object.fromEntries(
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="robots" content="noindex, follow" />
-    <title>{`AstroLang | ${messages[defaultLang].title}`}</title>
+    <title>404 | AstroLang</title>
   </head>
   <body
     class="min-h-screen bg-gray-50 font-sans text-gray-900 antialiased text-center"
   >
     <main class="px-6 py-24">
-      <h1 id="not-found-title" class="text-3xl md:text-5xl font-bold">
-        {messages[defaultLang].title}
-      </h1>
-      <p id="not-found-text" class="mt-4">{messages[defaultLang].text}</p>
-      <ul class="mt-8 flex justify-center gap-6">
-        {
-          locales.map((code) => (
-            <li>
+      {
+        locales.map((lang) => {
+          const t = useTranslations(lang);
+          return (
+            <section data-lang={lang} lang={lang} hidden>
+              <h1 class="text-3xl md:text-5xl font-bold">
+                {t("notFound.title")}
+              </h1>
+              <p class="mt-4">{t("notFound.message")}</p>
               <a
-                href={`/${code}/`}
-                hreflang={code}
-                lang={code}
-                class="font-medium text-indigo-600 underline"
+                href={`/${lang}/`}
+                class="mt-8 inline-block font-medium text-indigo-600 underline"
               >
-                {languages[code]}
+                {t("notFound.home")}
               </a>
-            </li>
-          ))
-        }
-      </ul>
+            </section>
+          );
+        })
+      }
+      <noscript>
+        <p>
+          Page not found.
+          <a href="/en/" class="font-medium text-indigo-600 underline">
+            Back to home
+          </a>
+        </p>
+      </noscript>
     </main>
 
-    <script is:inline define:vars={{ locales, defaultLang, messages }}>
-      (function () {
-        let savedLang = null;
-        try {
-          savedLang = localStorage.getItem("preferred-lang");
-        } catch {
-          // Storage can be blocked; the browser language still applies
-        }
-        const browserLang = navigator.language.split("-")[0];
+    <script>
+      import { getNotFoundLang, getNotFoundRedirect } from "../i18n/utils";
 
-        const targetLang = locales.includes(savedLang)
-          ? savedLang
-          : locales.includes(browserLang)
-            ? browserLang
-            : defaultLang;
+      let savedLang: string | null = null;
+      try {
+        savedLang = localStorage.getItem("preferred-lang");
+      } catch {
+        // Storage can be blocked; the path and browser language still apply
+      }
 
-        const { title, text } = messages[targetLang];
-        document.documentElement.lang = targetLang;
-        document.title = "AstroLang | " + title;
-        document.getElementById("not-found-title").textContent = title;
-        document.getElementById("not-found-text").textContent = text;
-      })();
+      const lang = getNotFoundLang(
+        window.location.pathname,
+        savedLang,
+        navigator.language,
+      );
+      const destination = getNotFoundRedirect(
+        new URL(window.location.href),
+        lang,
+      );
+      if (destination) {
+        window.location.replace(destination);
+      } else {
+        document.documentElement.lang = lang;
+        document
+          .querySelector(`section[data-lang="${lang}"]`)
+          ?.removeAttribute("hidden");
+      }
     </script>
   </body>
 </html>

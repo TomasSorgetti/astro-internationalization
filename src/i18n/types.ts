@@ -34,6 +34,6 @@ export interface Messages {
   notFound: {
     title: string;
     message: string;
-    backHome: string;
+    home: string;
   };
 }

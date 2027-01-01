@@ -1,4 +1,4 @@
-import { ui, defaultLang, languages, locales } from "./ui";
+import { ui, defaultLang, languages, locales, notFoundSlugs } from "./ui";
 
 export type Lang = keyof typeof ui;
 
@@ -24,11 +24,8 @@ export function getNotFoundLang(
   return isLang(first) ? first : getPreferredLang(savedLang, browserLang);
 }
 
-export function getNotFoundRedirect(url: URL, lang: Lang): string | null {
-  const [, first] = url.pathname.split("/");
-  // A path that already has a language stays, or the redirect would loop
-  if (isLang(first)) return null;
-  return `/${lang}${url.pathname}${url.search}${url.hash}`;
+export function getNotFoundPath(lang: Lang) {
+  return `/${lang}/${notFoundSlugs[lang]}/`;
 }
 
 type FlatKeys<T, P extends string = ""> = {

@@ -4,14 +4,13 @@ import NotFound from "../src/pages/404.astro";
 import LocalizedNotFound from "../src/pages/[lang]/[notFound].astro";
 
 describe("404 page", () => {
-  it("includes every language with its home link", async () => {
+  it("only shows the notice for visitors without JavaScript", async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(NotFound);
 
-    expect(html).toContain("Página no encontrada");
-    expect(html).toContain("Page not found");
-    expect(html).toMatch(/href="\/es\/"/);
+    expect(html).toContain("Page not found.");
     expect(html).toMatch(/href="\/en\/"/);
+    expect(html).not.toContain("Página no encontrada");
   });
 });
 

@@ -25,13 +25,15 @@ const t = useTranslations(lang);
 const pathname = Astro.url.pathname;
 const pathWithoutLang = pathname.replace(new RegExp(`^/${lang}`), "");
 
-const siteUrl = Astro.site ?? "https://example.com";
-const canonicalURL = new URL(pathname, siteUrl);
+const { site } = Astro;
+const canonicalURL = site && new URL(pathname, site);
 
-const alternates = Object.keys(languages).map((code) => ({
-  lang: code,
-  href: new URL(`/${code}${pathWithoutLang}`, siteUrl).href,
-}));
+const alternates = site
+  ? Object.keys(languages).map((code) => ({
+      lang: code,
+      href: new URL(`/${code}${pathWithoutLang}`, site).href,
+    }))
+  : [];
 ---
 
 <!doctype html>
@@ -53,7 +55,7 @@ const alternates = Object.keys(languages).map((code) => ({
     <title>{title}</title>
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="description" content={description ?? t("hero.subtitle")} />
-    <link rel="canonical" href={canonicalURL} />
+    {canonicalURL && <link rel="canonical" href={canonicalURL} />}
 
     <!-- Hreflang Tags -->
     {
@@ -61,21 +63,25 @@ const alternates = Object.keys(languages).map((code) => ({
         <link rel="alternate" hreflang={lang} href={href} />
       ))
     }
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={alternates.find((a) => a.lang === "en")?.href}
-    />
+    {
+      site && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={alternates.find((a) => a.lang === "en")?.href}
+        />
+      )
+    }
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
+    {site && <meta property="og:url" content={Astro.url} />}
     <meta property="og:title" content={title} />
     <meta
       property="og:description"
       content={description ?? t("hero.subtitle")}
     />
-    <meta property="og:image" content={new URL(image, siteUrl)} />
+    {site && <meta property="og:image" content={new URL(image, site)} />}
     <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
   </head>
   <body

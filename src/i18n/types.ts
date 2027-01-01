@@ -13,6 +13,10 @@ export interface Messages {
   footer: {
     rights: string;
   };
+  home: {
+    title: string;
+    description: string;
+  };
   hero: {
     title: string;
     subtitle: string;

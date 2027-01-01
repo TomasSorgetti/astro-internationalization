@@ -11,7 +11,10 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<BaseLayout title={`AstroLang | ${t("nav.home")}`}>
+<BaseLayout
+  title={`AstroLang | ${t("home.title")}`}
+  description={t("home.description")}
+>
   <section class="py-24">
     <h1
       class="text-3xl md:text-5xl font-bold tracking-tight leading-tight text-center"

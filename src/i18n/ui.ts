@@ -7,6 +7,11 @@ export const languages = {
   en: "English",
 };
 
+export const ogLocales: Record<keyof typeof languages, string> = {
+  es: "es_ES",
+  en: "en_US",
+};
+
 export const defaultLang = "en";
 
 export const locales = Object.keys(languages) as (keyof typeof languages)[];

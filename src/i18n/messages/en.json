@@ -13,6 +13,10 @@
   "footer": {
     "rights": "All rights reserved."
   },
+  "home": {
+    "title": "Multilingual websites with Astro",
+    "description": "An example website internationalized with Astro: pages in English and Spanish, each with its own URL, and a language switcher."
+  },
   "hero": {
     "title": "Internationalization of websites with Astro",
     "subtitle": "Internationalization of websites with Astro."

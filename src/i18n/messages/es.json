@@ -3,6 +3,13 @@
     "name": "Astro Lang",
     "description": "Internacionalización de sitios web con Astro."
   },
+  "organization": {
+    "name": "Astro Lang"
+  },
+  "llms": {
+    "languages": "Idiomas disponibles",
+    "pages": "Páginas principales"
+  },
   "nav": {
     "home": "Inicio",
     "about": "Acerca de",

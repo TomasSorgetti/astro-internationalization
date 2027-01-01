@@ -3,6 +3,13 @@ export interface Messages {
     name: string;
     description: string;
   };
+  organization: {
+    name: string;
+  };
+  llms: {
+    languages: string;
+    pages: string;
+  };
   nav: {
     home: string;
     about: string;

@@ -3,6 +3,7 @@ import { getLangFromUrl, useTranslations } from "../i18n/utils";
 import { languages, ogLocales } from "../i18n/ui";
 import Footer from "./Footer.astro";
 import Navbar from "./Navbar.astro";
+import SeoSchema from "../components/SeoSchema.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -97,6 +98,19 @@ const alternates = site
     <meta name="twitter:description" content={metaDescription} />
     {imageURL && <meta name="twitter:image" content={imageURL} />}
     {imageURL && <meta name="twitter:image:alt" content={title} />}
+
+    <!-- Structured data -->
+    {
+      canonicalURL && (
+        <SeoSchema
+          title={title}
+          description={metaDescription}
+          canonical={canonicalURL.href}
+          lang={lang}
+          alternates={alternates}
+        />
+      )
+    }
   </head>
   <body
     class="min-h-screen bg-gray-50 flex flex-col font-sans text-gray-900 antialiased"

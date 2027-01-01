@@ -1,0 +1,84 @@
+---
+import type { ui } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  lang: keyof typeof ui;
+  alternates: { lang: string; href: string }[];
+}
+
+const { title, description, canonical, lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+
+const rootUrl = new URL("/", canonical).href;
+const homeUrl = new URL(`/${lang}/`, canonical).href;
+const organizationId = `${rootUrl}#organization`;
+const websiteId = `${homeUrl}#website`;
+const breadcrumbId = `${canonical}#breadcrumb`;
+
+// The first segment is the language, which stands for the home page
+const segments = new URL(canonical).pathname.split("/").filter(Boolean).slice(1);
+const breadcrumbs = [
+  { name: t("nav.home"), item: homeUrl },
+  ...segments.map((segment, i) => ({
+    name: i === segments.length - 1 ? title : segment,
+    item: new URL(`${segments.slice(0, i + 1).join("/")}/`, homeUrl).href,
+  })),
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: homeUrl,
+      name: t("site.name"),
+      description: t("site.description"),
+      inLanguage: lang,
+      publisher: { "@id": organizationId },
+    },
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: t("organization.name"),
+      url: rootUrl,
+      logo: new URL("/favicon.svg", rootUrl).href,
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { "@id": websiteId },
+      breadcrumb: { "@id": breadcrumbId },
+      workTranslation: alternates
+        .filter((alternate) => alternate.lang !== lang)
+        .map((alternate) => ({
+          "@type": "WebPage",
+          "@id": `${alternate.href}#webpage`,
+          url: alternate.href,
+          inLanguage: alternate.lang,
+        })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
+      itemListElement: breadcrumbs.map((crumb, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        ...crumb,
+      })),
+    },
+  ],
+};
+
+const json = JSON.stringify(schema).replaceAll("</", "<\\/");
+---
+
+<script type="application/ld+json" is:inline set:html={json} />

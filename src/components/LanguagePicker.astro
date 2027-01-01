@@ -1,9 +1,17 @@
 ---
 import { languages } from "../i18n/ui";
-import { getLangFromUrl } from "../i18n/utils";
+import {
+  getLangFromUrl,
+  getPathWithoutLang,
+  useTranslatedPath,
+  useTranslations,
+} from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const currentLanguageLabel = languages[lang as keyof typeof languages];
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const currentPath = getPathWithoutLang(Astro.url);
 ---
 
 <div class="relative inline-block text-left" id="language-picker">
@@ -11,6 +19,7 @@ const currentLanguageLabel = languages[lang as keyof typeof languages];
     type="button"
     class="inline-flex cursor-pointer items-center justify-between w-full rounded-xl border border-gray-200 shadow-sm px-4 py-2.5 bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all duration-200 min-w-[120px]"
     id="lang-button"
+    aria-label={t("language.picker")}
     aria-expanded="false"
     aria-haspopup="true"
   >
@@ -44,7 +53,10 @@ const currentLanguageLabel = languages[lang as keyof typeof languages];
       {
         Object.entries(languages).map(([code, label]) => (
           <a
-            href={`/${code}/`}
+            href={translatePath(currentPath, code)}
+            hreflang={code}
+            lang={code}
+            aria-current={lang === code ? "true" : undefined}
             class={`group flex items-center justify-between px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
               lang === code
                 ? "bg-indigo-50 text-indigo-700 font-bold"
@@ -149,8 +161,25 @@ const currentLanguageLabel = languages[lang as keyof typeof languages];
     // Close on escape
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        // Hiding the menu would otherwise drop the focus to <body>
+        if (menu.contains(document.activeElement)) button.focus();
         closeMenu();
       }
+    });
+
+    picker?.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+      if (button.getAttribute("aria-expanded") !== "true") return;
+      e.preventDefault();
+
+      const items = Array.from(menu.querySelectorAll("a"));
+      const current = items.indexOf(
+        document.activeElement as HTMLAnchorElement,
+      );
+      let next = current + (e.key === "ArrowDown" ? 1 : -1);
+      // From the button, ArrowUp starts at the last option
+      if (current === -1 && e.key === "ArrowUp") next = items.length - 1;
+      items[(next + items.length) % items.length]?.focus();
     });
   }
 

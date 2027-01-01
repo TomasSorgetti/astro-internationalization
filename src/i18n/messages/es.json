@@ -1,4 +1,15 @@
 {
+  "site": {
+    "name": "Astro Lang",
+    "description": "Internacionalización de sitios web con Astro."
+  },
+  "organization": {
+    "name": "Astro Lang"
+  },
+  "llms": {
+    "languages": "Idiomas disponibles",
+    "pages": "Páginas principales"
+  },
   "nav": {
     "home": "Inicio",
     "about": "Acerca de",
@@ -9,10 +20,20 @@
   "footer": {
     "rights": "Todos los derechos reservados."
   },
+  "home": {
+    "title": "Sitios web multilingües con Astro",
+    "description": "Ejemplo de sitio web internacionalizado con Astro: páginas en inglés y español, cada una con su URL, y un selector de idioma."
+  },
   "hero": {
-    "title": "Internacionalización de sitios web con Astro"
+    "title": "Internacionalización de sitios web con Astro",
+    "subtitle": "Internacionalización de sitios web con Astro."
   },
   "language": {
     "picker": "Cambiar idioma"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "message": "La página que buscás no existe o fue movida.",
+    "backHome": "Volver al inicio"
   }
 }

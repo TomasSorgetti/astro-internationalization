@@ -1,4 +1,4 @@
-import { ui, defaultLang } from "./ui";
+import { ui, defaultLang, locales } from "./ui";
 
 type FlatKeys<T, P extends string = ""> = {
   [K in keyof T & string]: T[K] extends string
@@ -10,8 +10,16 @@ export type UIKeys = FlatKeys<(typeof ui)[typeof defaultLang]>;
 
 export function getLangFromUrl(url: URL) {
   const [, lang] = url.pathname.split("/");
-  if (lang in ui) return lang as keyof typeof ui;
+  if (locales.includes(lang as (typeof locales)[number]))
+    return lang as keyof typeof ui;
   return defaultLang;
+}
+
+export function getPathWithoutLang(url: URL) {
+  const [, first, ...rest] = url.pathname.split("/");
+  if (locales.includes(first as (typeof locales)[number]))
+    return `/${rest.join("/")}`;
+  return url.pathname;
 }
 
 export function useTranslations(lang: keyof typeof ui) {
@@ -25,7 +33,9 @@ export function useTranslations(lang: keyof typeof ui) {
       fallback = fallback?.[k];
     }
 
-    return translation || fallback || key;
+    if (typeof translation === "string") return translation;
+    if (typeof fallback === "string") return fallback;
+    return key;
   };
 }
 

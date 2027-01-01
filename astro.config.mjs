@@ -1,14 +1,50 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+import sitemap from "@astrojs/sitemap";
+import { cspHashes } from "./src/csp.mjs";
 
 // https://astro.build/config
 export default defineConfig({
+  // Without SITE_URL, absolute URLs and the sitemap are omitted. .env files are not read here.
+  site: process.env.SITE_URL || undefined,
+  trailingSlash: "always",
+  compressHTML: true,
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: "hover",
+  },
+  build: {
+    // "auto" follows vite's assetsInlineLimit
+    inlineStylesheets: "auto",
+    // Astro hashes the file names in this folder; public/_headers caches it as immutable
+    assets: "_astro",
+  },
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: "en",
+        locales: { en: "en", es: "es" },
+      },
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return pathname !== "/" && !/\/404\/?$/.test(pathname);
+      },
+    }),
+    cspHashes,
+  ],
   vite: {
     plugins: [tailwindcss()],
+    // Keeps processed scripts and styles in files, which the CSP allows
+    build: { assetsInlineLimit: 0 },
   },
   i18n: {
     defaultLocale: "en",
     locales: ["es", "en"],
+    routing: {
+      prefixDefaultLocale: true,
+      // src/pages/index.astro does its own language-aware redirect
+      redirectToDefaultLocale: false,
+    },
   },
 });

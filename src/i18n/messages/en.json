@@ -1,4 +1,15 @@
 {
+  "site": {
+    "name": "Astro Lang",
+    "description": "Internationalization of websites with Astro."
+  },
+  "organization": {
+    "name": "Astro Lang"
+  },
+  "llms": {
+    "languages": "Available languages",
+    "pages": "Main pages"
+  },
   "nav": {
     "home": "Home",
     "about": "About",
@@ -9,10 +20,20 @@
   "footer": {
     "rights": "All rights reserved."
   },
+  "home": {
+    "title": "Multilingual websites with Astro",
+    "description": "An example website internationalized with Astro: pages in English and Spanish, each with its own URL, and a language switcher."
+  },
   "hero": {
-    "title": "Internationalization of websites with Astro"
+    "title": "Internationalization of websites with Astro",
+    "subtitle": "Internationalization of websites with Astro."
   },
   "language": {
     "picker": "Switch language"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to home"
   }
 }

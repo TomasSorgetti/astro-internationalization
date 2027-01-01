@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getLangFromUrl,
   getNotFoundLang,
+  getNotFoundRedirect,
   getPathWithoutLang,
   getPreferredLang,
   useTranslatedPath,
@@ -62,6 +63,26 @@ describe("getNotFoundLang", () => {
   it("uses the preferred language without one in the path", () => {
     expect(getNotFoundLang("/x", "es", "en-US")).toBe("es");
     expect(getNotFoundLang("/toString", null, "es-AR")).toBe("es");
+  });
+});
+
+describe("getNotFoundRedirect", () => {
+  it("puts the language in front of a path without one", () => {
+    expect(getNotFoundRedirect(url("/asdasd"), "es")).toBe("/es/asdasd");
+    expect(getNotFoundRedirect(url("/asdasd"), "en")).toBe("/en/asdasd");
+  });
+
+  it("does not redirect a path that has a language", () => {
+    expect(getNotFoundRedirect(url("/es/asdasd"), "es")).toBeNull();
+    expect(getNotFoundRedirect(url("/en/asdasd"), "es")).toBeNull();
+  });
+
+  it("keeps the query and the hash", () => {
+    expect(getNotFoundRedirect(url("/a/b?x=1#y"), "es")).toBe("/es/a/b?x=1#y");
+  });
+
+  it("compares the whole first segment", () => {
+    expect(getNotFoundRedirect(url("/estudio"), "es")).toBe("/es/estudio");
   });
 });
 

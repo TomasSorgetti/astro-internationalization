@@ -24,6 +24,13 @@ export function getNotFoundLang(
   return isLang(first) ? first : getPreferredLang(savedLang, browserLang);
 }
 
+export function getNotFoundRedirect(url: URL, lang: Lang): string | null {
+  const [, first] = url.pathname.split("/");
+  // A path that already has a language stays, or the redirect would loop
+  if (isLang(first)) return null;
+  return `/${lang}${url.pathname}${url.search}${url.hash}`;
+}
+
 type FlatKeys<T, P extends string = ""> = {
   [K in keyof T & string]: T[K] extends string
     ? `${P}${K}`

@@ -47,7 +47,7 @@ import "../styles/global.css";
     </main>
 
     <script>
-      import { getNotFoundLang } from "../i18n/utils";
+      import { getNotFoundLang, getNotFoundRedirect } from "../i18n/utils";
 
       let savedLang: string | null = null;
       try {
@@ -61,10 +61,18 @@ import "../styles/global.css";
         savedLang,
         navigator.language,
       );
-      document.documentElement.lang = lang;
-      document
-        .querySelector(`section[data-lang="${lang}"]`)
-        ?.removeAttribute("hidden");
+      const destination = getNotFoundRedirect(
+        new URL(window.location.href),
+        lang,
+      );
+      if (destination) {
+        window.location.replace(destination);
+      } else {
+        document.documentElement.lang = lang;
+        document
+          .querySelector(`section[data-lang="${lang}"]`)
+          ?.removeAttribute("hidden");
+      }
     </script>
   </body>
 </html>

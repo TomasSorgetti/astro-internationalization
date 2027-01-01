@@ -1,31 +1,6 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getLangFromUrl, useTranslations } from "../../i18n/utils";
-import { languages } from "../../i18n/ui";
-
+// Delete this file: the page moved to [notFound].astro
 export function getStaticPaths() {
-  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+  return [];
 }
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 ---
-
-<BaseLayout
-  title={`AstroLang | ${t("notFound.title")}`}
-  description={t("notFound.message")}
-  noindex
->
-  <section class="py-24 px-6 text-center">
-    <h1 class="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
-      {t("notFound.title")}
-    </h1>
-    <p class="mt-4">{t("notFound.message")}</p>
-    <a
-      href={`/${lang}/`}
-      class="mt-8 inline-block font-medium text-indigo-600 underline"
-    >
-      {t("notFound.home")}
-    </a>
-  </section>
-</BaseLayout>

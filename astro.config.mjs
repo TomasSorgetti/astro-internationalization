@@ -29,7 +29,8 @@ export default defineConfig({
       },
       filter: (page) => {
         const { pathname } = new URL(page);
-        return pathname !== "/" && !/\/404\/?$/.test(pathname);
+        // Must match notFoundSlugs in src/i18n/ui.ts
+        return pathname !== "/" && !/\/(no-encontrado|not-found)\/?$/.test(pathname);
       },
     }),
     cspHashes,
